@@ -19,6 +19,12 @@ pipeline {
             }
         }
 
+        stage('Testing functionalities'){
+            steps{
+                bat 'npm test'
+            }
+        }
+
         stage('Build & Syntax Check') {
             steps {
                 bat 'node -c index.js && node -c serveur.js'
