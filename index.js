@@ -10,7 +10,8 @@ app.get('/', (req, res) => {
       'GET /add/:a/:b',
       'GET /subtract/:a/:b',
       'GET /multiply/:a/:b',
-      'GET /divide/:a/:b'
+      'GET /divide/:a/:b',
+      'GET /modulo/:a/:b'
     ]
   });
 });
@@ -50,6 +51,12 @@ app.get('/divide/:a/:b', (req, res) => {
     return res.status(400).json({ error: 'Division by zero' });
   }
   res.status(200).json({ result: nums.a / nums.b });
+});
+
+app.get('/modulo/:a/:b', (req, res) => {
+  const nums = parseNumbers(req, res);
+  if (!nums) return;
+  res.status(200).json({ result: nums.a % nums.b });
 });
 
 module.exports = app;

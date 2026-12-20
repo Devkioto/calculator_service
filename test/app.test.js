@@ -13,4 +13,10 @@ describe('Calculator API', () => {
         expect(res.statusCode).toBe(400);
         expect(res.body.error).toBe('Division by zero');
     });
+
+    test('modulo 12 % 2', async () => {
+        const res = await request(app).get('/modulo/12/2');
+        expect(res.statusCode).toBe(200);
+        expect(res.body.result).toBe(0);
+    });
 });
